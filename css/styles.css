@@ -352,6 +352,12 @@ code {
   transition: transform var(--transition), background var(--transition);
 }
 
+/* Los controles de edición se mantienen ocultos en la versión pública. */
+.remove-product,
+.add-product-card {
+  display: none;
+}
+
 .remove-product:hover {
   transform: scale(1.08);
   background: rgba(182, 32, 42, 0.88);
