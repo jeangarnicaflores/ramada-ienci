@@ -152,7 +152,9 @@ button {
 .brand:focus-visible,
 .nav-download:focus-visible,
 .remove-product:focus-visible,
-.add-product-card:focus-visible {
+.add-product-card:focus-visible,
+.payment-button:focus-visible,
+.payment-close:focus-visible {
   outline: 3px solid #ffe09b;
   outline-offset: 3px;
 }
@@ -342,6 +344,129 @@ code {
   background: rgba(255, 157, 28, 0.2);
   color: #ffd58b;
   font-weight: 700;
+}
+
+.payment-button {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #17243c;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.payment-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(255, 157, 28, 0.3);
+}
+
+.payment-dialog {
+  width: min(calc(100% - 2rem), 38rem);
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 1px solid rgba(190, 222, 255, 0.3);
+  border-radius: var(--radius);
+  color: var(--text);
+  background: linear-gradient(160deg, #123b6e, #07172e);
+  box-shadow: var(--shadow);
+}
+
+.payment-dialog::backdrop {
+  background: rgba(1, 9, 24, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.payment-dialog-content {
+  position: relative;
+  padding: 1.5rem;
+}
+
+.payment-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  color: var(--text);
+  background: rgba(7, 23, 46, 0.75);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.payment-kicker {
+  color: #ffd58b;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.payment-dialog h2 {
+  margin: 0.5rem 3rem 1rem 0;
+}
+
+.payment-selection {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 157, 28, 0.14);
+}
+
+.payment-selection span {
+  color: #ffd58b;
+  font-weight: 700;
+  text-align: right;
+}
+
+.payment-methods {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.payment-method {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.payment-method h3,
+.payment-method p,
+.payment-details {
+  margin: 0;
+}
+
+.payment-method p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+.payment-details div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.75rem;
+  padding-top: 0.65rem;
+}
+
+.payment-details dt {
+  color: var(--muted);
+}
+
+.payment-details dd {
+  margin: 0;
+  font-weight: 600;
 }
 
 .remove-product {

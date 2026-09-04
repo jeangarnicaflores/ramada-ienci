@@ -271,6 +271,37 @@
 
     </main>
 
+    <dialog class="payment-dialog" id="paymentDialog" aria-labelledby="paymentDialogTitle">
+      <div class="payment-dialog-content">
+        <form method="dialog">
+          <button class="payment-close" type="submit" aria-label="Cerrar datos de pago">&times;</button>
+        </form>
+        <span class="payment-kicker">Datos de pago</span>
+        <h2 id="paymentDialogTitle">Elige cómo pagar</h2>
+        <p class="payment-selection">
+          <strong id="paymentProductName"></strong>
+          <span id="paymentProductPrice"></span>
+        </p>
+
+        <div class="payment-methods">
+          <section class="payment-method">
+            <h3>Efectivo</h3>
+            <p>Paga en efectivo al momento de retirar tu pedido.</p>
+          </section>
+
+          <section class="payment-method">
+            <h3>Transferencia</h3>
+            <dl class="payment-details">
+              <div><dt>Banco</dt><dd>BancoEstado</dd></div>
+              <div><dt>Tipo de cuenta</dt><dd>Cuenta RUT</dd></div>
+              <div><dt>Titular</dt><dd></dd></div>
+              <div><dt>RUT</dt><dd></dd></div>
+            </dl>
+          </section>
+        </div>
+      </div>
+    </dialog>
+
     <footer class="site-footer">
       <div class="container footer-content">
         <div>

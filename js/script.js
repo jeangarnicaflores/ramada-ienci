@@ -2,6 +2,9 @@ const currentYear = document.getElementById("currentYear");
 const productsGrid = document.getElementById("productsGrid");
 const addProductButton = document.getElementById("addProductButton");
 const productTemplate = document.getElementById("productTemplate");
+const paymentDialog = document.getElementById("paymentDialog");
+const paymentProductName = document.getElementById("paymentProductName");
+const paymentProductPrice = document.getElementById("paymentProductPrice");
 
 if (currentYear) {
   currentYear.textContent = new Date().getFullYear();
@@ -35,6 +38,29 @@ function removeProductCard(card) {
   }, 260);
 }
 
+function addPaymentButton(card) {
+  const productContent = card.querySelector(".product-content");
+
+  if (!productContent || productContent.querySelector(".payment-button")) {
+    return;
+  }
+
+  const paymentButton = document.createElement("button");
+  paymentButton.className = "payment-button";
+  paymentButton.type = "button";
+  paymentButton.textContent = "Pagar";
+  productContent.append(paymentButton);
+}
+
+function showPaymentDetails(card) {
+  const name = card.querySelector("h3")?.textContent.trim() || "Producto";
+  const price = card.querySelector(".price")?.textContent.trim() || "";
+
+  paymentProductName.textContent = name;
+  paymentProductPrice.textContent = price;
+  paymentDialog.showModal();
+}
+
 function createProductCardFromTemplate() {
   // Esta es la plantilla que se clona al presionar "Agregar producto".
   // Cambia aquí el contenido por defecto si quieres otro nombre, imagen o precio inicial.
@@ -49,11 +75,14 @@ function createProductCardFromTemplate() {
 
   card.querySelector("h3").textContent = "Nuevo producto";
   card.querySelector(".price").textContent = "$0";
+  addPaymentButton(card);
 
   return card;
 }
 
 if (productsGrid) {
+  productsGrid.querySelectorAll(".product-card").forEach(addPaymentButton);
+
   productsGrid.addEventListener("click", (event) => {
     const removeButton = event.target.closest(".remove-product");
 
@@ -61,6 +90,15 @@ if (productsGrid) {
       const card = removeButton.closest(".product-card");
       if (card) {
         removeProductCard(card);
+      }
+      return;
+    }
+
+    const paymentButton = event.target.closest(".payment-button");
+    if (paymentButton) {
+      const card = paymentButton.closest(".product-card");
+      if (card) {
+        showPaymentDetails(card);
       }
       return;
     }
@@ -73,6 +111,14 @@ if (productsGrid) {
       requestAnimationFrame(() => {
         newCard.classList.add("is-visible");
       });
+    }
+  });
+}
+
+if (paymentDialog) {
+  paymentDialog.addEventListener("click", (event) => {
+    if (event.target === paymentDialog) {
+      paymentDialog.close();
     }
   });
 }
