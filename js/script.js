@@ -1,7 +1,5 @@
 const currentYear = document.getElementById("currentYear");
 const productsGrid = document.getElementById("productsGrid");
-const addProductButton = document.getElementById("addProductButton");
-const productTemplate = document.getElementById("productTemplate");
 const paymentDialog = document.getElementById("paymentDialog");
 const paymentProductName = document.getElementById("paymentProductName");
 const paymentProductPrice = document.getElementById("paymentProductPrice");
@@ -61,25 +59,6 @@ function showPaymentDetails(card) {
   paymentDialog.showModal();
 }
 
-function createProductCardFromTemplate() {
-  // Esta es la plantilla que se clona al presionar "Agregar producto".
-  // Cambia aquí el contenido por defecto si quieres otro nombre, imagen o precio inicial.
-  const fragment = productTemplate.content.cloneNode(true);
-  const card = fragment.querySelector(".product-card");
-
-  // Si luego quieres otra imagen inicial, reemplaza esta ruta por una dentro de /assets/images/
-  // Ejemplo: assets/images/nuevo-producto.jpg
-  const image = card.querySelector("img");
-  image.src = "assets/images/placeholder-producto.svg";
-  image.alt = "Nuevo producto";
-
-  card.querySelector("h3").textContent = "Nuevo producto";
-  card.querySelector(".price").textContent = "$0";
-  addPaymentButton(card);
-
-  return card;
-}
-
 if (productsGrid) {
   productsGrid.querySelectorAll(".product-card").forEach(addPaymentButton);
 
@@ -103,15 +82,6 @@ if (productsGrid) {
       return;
     }
 
-    const addButton = event.target.closest("#addProductButton");
-    if (addButton) {
-      const newCard = createProductCardFromTemplate();
-      addProductButton.insertAdjacentElement("beforebegin", newCard);
-      observeRevealElements(newCard);
-      requestAnimationFrame(() => {
-        newCard.classList.add("is-visible");
-      });
-    }
   });
 }
 

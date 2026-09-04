@@ -22,13 +22,10 @@ Luego visita `http://localhost:8000` en el navegador. Para detenerlo, presiona `
 
 ## Personalizar productos
 
-Las 10 tarjetas de ejemplo estan en `index.html`. Cada una tiene comentarios que senalan que reemplazar:
+Las tarjetas del menú están en `index.html`:
 
 - Guarda las fotos en `assets/images/`, por ejemplo `assets/images/imagen1.jpg`.
-- Actualiza en cada tarjeta la ruta `src`, el nombre, la descripcion y el precio.
-- Reemplaza `assets/menu.pdf` por el PDF definitivo del menu, conservando ese nombre y ubicacion.
-
-Las tarjetas incluyen un boton `-` para quitarlas temporalmente y un boton `+ Agregar producto` para crear una tarjeta de prueba. Estos cambios solo existen mientras la pagina esta abierta y se reinician al recargar.
+- Actualiza en cada tarjeta la ruta `src`, el nombre, la descripción y el precio.
 
 ## Desplegar en Netlify
 
