@@ -48,8 +48,6 @@ function createProductCardFromTemplate() {
   image.alt = "Nuevo producto";
 
   card.querySelector("h3").textContent = "Nuevo producto";
-  card.querySelector("p").textContent =
-    "Descripción breve para el nuevo producto agregado dinámicamente.";
   card.querySelector(".price").textContent = "$0";
 
   return card;
