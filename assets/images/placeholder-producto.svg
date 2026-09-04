@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 550" role="img" aria-labelledby="title desc">
+  <title id="title">Placeholder de producto</title>
+  <desc id="desc">Imagen de reemplazo para productos de la Ramada IenCI.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a5bd8" />
+      <stop offset="100%" stop-color="#f2a11a" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="550" fill="#07111f" />
+  <rect x="35" y="35" width="730" height="480" rx="28" fill="url(#bg)" opacity="0.95" />
+  <circle cx="145" cy="150" r="56" fill="rgba(255,255,255,0.28)" />
+  <path d="M180 370L300 250L395 340L495 210L635 370Z" fill="rgba(255,255,255,0.28)" />
+  <text
+    x="400"
+    y="438"
+    text-anchor="middle"
+    font-family="Poppins, Arial, sans-serif"
+    font-size="42"
+    font-weight="700"
+    fill="#ffffff"
+  >
+    Agrega tu foto en /assets/images/
+  </text>
+</svg>
