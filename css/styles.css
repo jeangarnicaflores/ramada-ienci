@@ -125,7 +125,6 @@ button {
 
 .button:focus-visible,
 .brand:focus-visible,
-.remove-product:focus-visible,
 .payment-button:focus-visible,
 .payment-close:focus-visible {
   outline: 3px solid #ffe09b;
@@ -233,6 +232,15 @@ code {
   line-height: 1.05;
 }
 
+.age-notice {
+  display: inline-block;
+  margin: 0;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid rgba(255, 157, 28, 0.45);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
 .hero-highlights {
   padding-left: 1.15rem;
   margin: 1.4rem 0 0;
@@ -315,7 +323,7 @@ code {
   padding: 1.2rem 1.2rem 1.4rem;
 }
 
-.product-content h3 {
+.product-content h4 {
   margin: 0 0 0.55rem;
   color: var(--text);
   font-size: 1.2rem;
@@ -464,36 +472,6 @@ code {
   font-weight: 600;
 }
 
-.remove-product {
-  position: absolute;
-  top: 0.8rem;
-  right: 0.8rem;
-  z-index: 2;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  background: rgba(7, 23, 46, 0.92);
-  color: white;
-  cursor: pointer;
-  transition: transform var(--transition), background var(--transition);
-}
-
-/* Los controles de edición se mantienen ocultos en la versión pública. */
-.remove-product {
-  display: none;
-}
-
-.remove-product:hover {
-  transform: scale(1.08);
-  background: rgba(182, 32, 42, 0.88);
-}
-
-.remove-product:active {
-  transform: scale(0.94);
-  background: rgba(182, 32, 42, 0.96);
-}
-
 .site-footer {
   padding: 2rem 0 3rem;
   color: var(--text);
@@ -509,20 +487,15 @@ code {
   backdrop-filter: blur(12px);
 }
 
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 600ms ease, transform 600ms ease;
 }
 
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-.product-card.removing {
-  opacity: 0;
-  transform: scale(0.94);
 }
 
 @media (min-width: 480px) {
@@ -570,7 +543,7 @@ code {
     transition: none !important;
   }
 
-  .reveal {
+  .js .reveal {
     opacity: 1;
     transform: none;
   }

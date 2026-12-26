@@ -22,10 +22,16 @@ Luego visita `http://localhost:8000` en el navegador. Para detenerlo, presiona `
 
 ## Personalizar productos
 
-Las tarjetas del menú están en `index.html`:
+Las tarjetas del menú están en `index.html`. Para agregar un producto, copia un `<article class="product-card">` completo y cambia:
 
-- Guarda las fotos en `assets/images/`, por ejemplo `assets/images/imagen1.jpg`.
-- Actualiza en cada tarjeta la ruta `src`, el nombre, la descripción y el precio.
+- La imagen: guárdala en `assets/images/` y actualiza la ruta `src`.
+- El nombre (`h4`), la descripción (`p`, opcional) y el precio (`.price`).
+
+Usa imágenes livianas: formato `.webp` y unos 800 px de ancho (idealmente menos de 100 KB cada una). La página se abre desde el celular, muchas veces con mala señal.
+
+## Datos de pago
+
+Los datos de transferencia (banco, tipo de cuenta, titular y RUT) están vacíos a propósito en el bloque `payment-details` de `index.html`. Complétalos con la cuenta que se use en cada ramada y vacíalos de nuevo cuando termine: el sitio es público.
 
 ## Desplegar en Netlify
 
@@ -48,7 +54,9 @@ Netlify servira `index.html` desde la raiz automaticamente.
 |-- js/
 |   `-- script.js
 `-- assets/
-    |-- menu.pdf
     `-- images/
-        `-- placeholder-producto.svg
+        |-- favicon.png
+        |-- logo-ceal.webp
+        |-- placeholder-producto.svg
+        `-- (fotos de productos en .webp)
 ```

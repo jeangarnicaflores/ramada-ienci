@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Ram-Adas: sitio oficial de la ramada de Computacion e Informatica UCN."
+      content="Ram-Adas: sitio oficial de la ramada de Computación e Informática UCN."
     />
     <title>Ram-Adas</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,13 +16,14 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <!-- Activa las animaciones solo si hay JS; sin JS el contenido se ve igual. -->
+    <script>document.documentElement.classList.add("js");</script>
   </head>
   <body>
     <header class="hero" id="inicio">
       <nav class="topbar" aria-label="Navegación principal">
         <a class="brand" href="#inicio" aria-label="Inicio Ram-Adas">
-          <!-- Logo oficial: reemplaza el archivo en assets/images/logo-ceal.png si cambia. -->
-          <img class="brand-logo" src="assets/images/logo-ceal.png" alt="Logo CEAL IenCI" />
+          <img class="brand-logo" src="assets/images/logo-ceal.webp" alt="Logo CEAL IenCI" width="256" height="256" />
           <span class="brand-title">Ram-Adas</span>
         </a>
       </nav>
@@ -31,173 +33,172 @@
       <section class="products-section container" id="productos">
         <div class="section-heading reveal">
           <h2>Nuestro menú</h2>
+          <p class="age-notice">Venta de alcohol solo a mayores de 18 años.</p>
         </div>
 
+        <!--
+          Cómo agregar un producto: copia un <article class="product-card"> completo,
+          cambia la imagen (assets/images/), el nombre (h4) y el precio.
+        -->
         <div class="products-grid" id="productsGrid">
           <h3 class="category-heading reveal">Precios normales</h3>
 
-          <!-- TARJETA 1: reemplaza src por assets/images/imagen1.jpg -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <img
-              src="assets/images/terremoto.jpg"
+              src="assets/images/terremoto.webp"
               alt="Terremoto"
+              width="800" height="550" loading="lazy"
               onerror="this.src='assets/images/placeholder-producto.svg'"
             />
             <div class="product-content">
-              <!-- Reemplaza aquí el nombre del producto -->
-              <h3>Terremoto</h3>
-              <!-- Reemplaza aquí el precio -->
+              <h4>Terremoto</h4>
               <span class="price">$4.000</span>
             </div>
           </article>
 
-          <!-- TARJETA 5: reemplaza src por assets/images/imagen5.jpg -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <img
-              src="assets/images/piscola.png"
+              src="assets/images/piscola.webp"
               alt="Piscola"
+              width="800" height="550" loading="lazy"
               onerror="this.src='assets/images/placeholder-producto.svg'"
             />
             <div class="product-content">
-              <h3>Piscola</h3>
+              <h4>Piscola</h4>
               <span class="price">$3.000</span>
             </div>
           </article>
 
-          <!-- TARJETA 7: reemplaza src por assets/images/imagen7.jpg -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <img
-              src="assets/images/shots-gin.png"
+              src="assets/images/shots-gin.webp"
               alt="Shots de gin"
+              width="800" height="550" loading="lazy"
               onerror="this.src='assets/images/placeholder-producto.svg'"
             />
             <div class="product-content">
-              <h3>Shot de Gin</h3>
+              <h4>Shot de Gin</h4>
               <span class="price">$1.000</span>
             </div>
           </article>
 
-          <!-- TARJETA 9: reemplaza src por assets/images/imagen9.jpg -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <img
               src="assets/images/choripan.webp"
               alt="Choripán"
+              width="800" height="550" loading="lazy"
               onerror="this.src='assets/images/placeholder-producto.svg'"
             />
             <div class="product-content">
-              <h3>Choripán</h3>
+              <h4>Choripán</h4>
               <span class="price">$1.500</span>
             </div>
           </article>
 
           <h3 class="category-heading reveal">Promos</h3>
 
-          <!-- TARJETA 2: reemplaza src por assets/images/imagen2.jpg -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <div class="product-image-pair">
               <img
-                src="assets/images/terremoto.jpg"
+                src="assets/images/terremoto.webp"
                 alt="Terremoto 1"
+                width="800" height="550" loading="lazy"
                 onerror="this.src='assets/images/placeholder-producto.svg'"
               />
               <img
-                src="assets/images/terremoto.jpg"
+                src="assets/images/terremoto.webp"
                 alt="Terremoto 2"
+                width="800" height="550" loading="lazy"
                 onerror="this.src='assets/images/placeholder-producto.svg'"
               />
             </div>
             <div class="product-content">
-              <h3>Promo de Terremoto</h3>
-              <span class="price">2 x $7.000</span>
+              <h4>Promo de Terremoto</h4>
+              <span class="price">2 por $7.000</span>
             </div>
           </article>
 
-          <!-- TARJETA 6: reemplaza src por assets/images/imagen6.jpg -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <div class="product-image-pair">
               <img
-                src="assets/images/piscola.png"
+                src="assets/images/piscola.webp"
                 alt="Piscola 1"
+                width="800" height="550" loading="lazy"
                 onerror="this.src='assets/images/placeholder-producto.svg'"
               />
               <img
-                src="assets/images/piscola.png"
+                src="assets/images/piscola.webp"
                 alt="Piscola 2"
+                width="800" height="550" loading="lazy"
                 onerror="this.src='assets/images/placeholder-producto.svg'"
               />
             </div>
             <div class="product-content">
-              <h3>Promo de Piscola</h3>
-              <span class="price">2 x $5.000</span>
+              <h4>Promo de Piscola</h4>
+              <span class="price">2 por $5.000</span>
             </div>
           </article>
 
-          <!-- TARJETA 8: reemplaza src por assets/images/imagen8.jpg -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <div class="product-image-pair">
               <img
-                src="assets/images/shots-gin.png"
+                src="assets/images/shots-gin.webp"
                 alt="Shots de gin 1"
+                width="800" height="550" loading="lazy"
                 onerror="this.src='assets/images/placeholder-producto.svg'"
               />
               <img
-                src="assets/images/shots-gin.png"
+                src="assets/images/shots-gin.webp"
                 alt="Shots de gin 2"
+                width="800" height="550" loading="lazy"
                 onerror="this.src='assets/images/placeholder-producto.svg'"
               />
             </div>
             <div class="product-content">
-              <h3>Promo Shot de Gin</h3>
-              <span class="price">2 x $1.500</span>
+              <h4>Promo Shot de Gin</h4>
+              <span class="price">2 por $1.500</span>
             </div>
           </article>
 
-          <!-- TARJETA 10: reemplaza src por assets/images/imagen10.jpg -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <div class="product-image-pair">
               <img
-                src="assets/images/terremoto.jpg"
+                src="assets/images/terremoto.webp"
                 alt="Terremoto"
+                width="800" height="550" loading="lazy"
                 onerror="this.src='assets/images/placeholder-producto.svg'"
               />
               <img
                 src="assets/images/choripan.webp"
                 alt="Choripán"
+                width="800" height="550" loading="lazy"
                 onerror="this.src='assets/images/placeholder-producto.svg'"
               />
             </div>
             <div class="product-content">
-              <h3>Combo Terremoto + Choripán</h3>
+              <h4>Combo Terremoto + Choripán</h4>
               <p>Un terremoto acompañado de un choripán.</p>
               <span class="price">$5.000</span>
             </div>
           </article>
 
-          <!-- TARJETA 11: reemplaza src por assets/images/imagen11.jpg -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <div class="product-image-pair">
               <img
-                src="assets/images/piscola.png"
+                src="assets/images/piscola.webp"
                 alt="Piscola"
+                width="800" height="550" loading="lazy"
                 onerror="this.src='assets/images/placeholder-producto.svg'"
               />
               <img
                 src="assets/images/choripan.webp"
                 alt="Choripán"
+                width="800" height="550" loading="lazy"
                 onerror="this.src='assets/images/placeholder-producto.svg'"
               />
             </div>
             <div class="product-content">
-              <h3>Combo Piscola + Choripán</h3>
+              <h4>Combo Piscola + Choripán</h4>
               <p>Una piscola acompañada de un choripán.</p>
               <span class="price">$4.000</span>
             </div>
@@ -205,32 +206,30 @@
 
           <h3 class="category-heading reveal">Juegos</h3>
 
-          <!-- Imagen de la competencia: assets/images/emboque-vs.png -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <img
-              src="assets/images/emboque-vs.png"
+              src="assets/images/emboque-vs.webp"
               alt="Dos emboques enfrentados en una competencia"
+              width="800" height="550" loading="lazy"
               onerror="this.src='assets/images/placeholder-producto.svg'"
             />
             <div class="product-content">
-              <h3>Competencia de emboque</h3>
-              <p>El primero que emboque gana dos shot.</p>
+              <h4>Competencia de emboque</h4>
+              <p>El primero que emboque gana dos shots.</p>
               <span class="price">$1.500</span>
             </div>
           </article>
 
-          <!-- Imagen del juego: assets/images/dados.webp -->
           <article class="product-card reveal">
-            <button class="remove-product" type="button" aria-label="Eliminar producto">-</button>
             <img
               src="assets/images/dados.webp"
               alt="Cubiletes y dados para el juego de shots"
+              width="500" height="385" loading="lazy"
               onerror="this.src='assets/images/placeholder-producto.svg'"
             />
             <div class="product-content">
-              <h3>Dados y shots</h3>
-              <p>Hasta 3 tiros con 5 dados</p>
+              <h4>Dados y shots</h4>
+              <p>Hasta 3 tiros con 5 dados.</p>
               <ul class="game-rules">
                 <li>Al repetir, el tiro anterior se anula. ¡Elige bien cuándo quedarte!</li>
                 <li>27 puntos o más: ganas 4 shots.</li>
@@ -266,9 +265,10 @@
 
           <section class="payment-method">
             <h3>Transferencia</h3>
+            <!-- Completa estos datos con la cuenta que se use en cada ramada. -->
             <dl class="payment-details">
-              <div><dt>Banco</dt><dd>BancoEstado</dd></div>
-              <div><dt>Tipo de cuenta</dt><dd>Cuenta RUT</dd></div>
+              <div><dt>Banco</dt><dd></dd></div>
+              <div><dt>Tipo de cuenta</dt><dd></dd></div>
               <div><dt>Titular</dt><dd></dd></div>
               <div><dt>RUT</dt><dd></dd></div>
             </dl>

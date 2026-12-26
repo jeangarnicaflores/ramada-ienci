@@ -20,21 +20,9 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.16 }
 );
 
-function observeRevealElements(scope = document) {
-  scope.querySelectorAll(".reveal").forEach((element) => {
-    if (!element.classList.contains("is-visible")) {
-      revealObserver.observe(element);
-    }
-  });
-}
-
-function removeProductCard(card) {
-  card.classList.add("removing");
-
-  window.setTimeout(() => {
-    card.remove();
-  }, 260);
-}
+document.querySelectorAll(".reveal").forEach((element) => {
+  revealObserver.observe(element);
+});
 
 function addPaymentButton(card) {
   const productContent = card.querySelector(".product-content");
@@ -46,12 +34,12 @@ function addPaymentButton(card) {
   const paymentButton = document.createElement("button");
   paymentButton.className = "payment-button";
   paymentButton.type = "button";
-  paymentButton.textContent = "Pagar";
+  paymentButton.textContent = "Ver datos de pago";
   productContent.append(paymentButton);
 }
 
 function showPaymentDetails(card) {
-  const name = card.querySelector("h3")?.textContent.trim() || "Producto";
+  const name = card.querySelector("h4")?.textContent.trim() || "Producto";
   const price = card.querySelector(".price")?.textContent.trim() || "";
 
   paymentProductName.textContent = name;
@@ -59,38 +47,22 @@ function showPaymentDetails(card) {
   paymentDialog.showModal();
 }
 
-if (productsGrid) {
+if (productsGrid && paymentDialog) {
   productsGrid.querySelectorAll(".product-card").forEach(addPaymentButton);
 
   productsGrid.addEventListener("click", (event) => {
-    const removeButton = event.target.closest(".remove-product");
-
-    if (removeButton) {
-      const card = removeButton.closest(".product-card");
-      if (card) {
-        removeProductCard(card);
-      }
-      return;
-    }
-
     const paymentButton = event.target.closest(".payment-button");
-    if (paymentButton) {
-      const card = paymentButton.closest(".product-card");
-      if (card) {
-        showPaymentDetails(card);
-      }
-      return;
+    const card = paymentButton?.closest(".product-card");
+
+    if (card) {
+      showPaymentDetails(card);
     }
-
   });
-}
 
-if (paymentDialog) {
+  // Cierra la ventana de pago al tocar fuera de ella.
   paymentDialog.addEventListener("click", (event) => {
     if (event.target === paymentDialog) {
       paymentDialog.close();
     }
   });
 }
-
-observeRevealElements();
